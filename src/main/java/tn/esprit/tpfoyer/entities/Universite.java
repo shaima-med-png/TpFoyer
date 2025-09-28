@@ -1,9 +1,6 @@
 package tn.esprit.tpfoyer.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
@@ -19,4 +16,7 @@ public class Universite {
     long idUniversite;
     String nameUniversite;
     String address;
+
+    @OneToOne(mappedBy = "universite" , cascade = CascadeType.ALL)
+    Foyer foyer;
 }

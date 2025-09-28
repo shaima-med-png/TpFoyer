@@ -1,11 +1,11 @@
 package tn.esprit.tpfoyer.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+
+import java.util.List;
+
 @Entity
 @Getter
 @Setter
@@ -18,6 +18,14 @@ public class Foyer {
     long idFoyer;
     String nomFoyer;
     long capaciteFoyer;
+
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "universite_id") // clé étrangère dans la table Foyer
+    Universite universite;
+
+
+    @OneToMany(mappedBy = "foyer", cascade = CascadeType.ALL)
+    List<Bloc> blocs;
 
 
 }

@@ -1,14 +1,13 @@
 package tn.esprit.tpfoyer.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.springframework.boot.autoconfigure.web.WebProperties;
 
 import java.util.Date;
+import java.util.List;
 
 @Entity
 @Getter
@@ -16,6 +15,7 @@ import java.util.Date;
 @AllArgsConstructor
 @NoArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
+
 public class Etudiant {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -24,6 +24,10 @@ public class Etudiant {
     String prenomEt;
     long cin;
     String ecole;
+//format Jason du date : "Sun,02 Nov 2025 12:00:05 GMT
     Date dateNaissance;
+
+    @ManyToMany(mappedBy = "etudiants")
+    List<Reservation> reservations;
 
 }

@@ -1,11 +1,11 @@
 package tn.esprit.tpfoyer.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+
+import java.util.List;
+
 @Entity
 @Getter
 @Setter
@@ -17,5 +17,14 @@ public class Chambre {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     long idChambre;
     long numeroChambre;
-    TypeChambre typeC;
+
+    @Enumerated(EnumType.STRING)
+    TypeChambre type_ch;
+
+    @ManyToOne
+    @JoinColumn(name = "bloc_id")
+    Bloc bloc;
+
+    @OneToMany(mappedBy = "chambre", cascade = CascadeType.ALL)
+    List<Reservation> reservations;
 }
