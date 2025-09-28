@@ -1,14 +1,12 @@
 package tn.esprit.tpfoyer.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import org.springframework.boot.autoconfigure.web.WebProperties;
 
 import java.util.Date;
+import java.util.List;
 
 @Entity
 @Getter
@@ -21,4 +19,16 @@ public class Reservation {
     String idReservation;//car idReservation est de type string on supprime @GeneratedValue(strategy = GenerationType.IDENTITY)
     Date anneeUniversity;
     boolean estValid;
+
+    @ManyToOne
+    @JoinColumn(name = "chambre_id")
+    Chambre chambre;
+
+    @ManyToMany
+    @JoinTable(
+            name = "etudiant_reservation",
+            joinColumns = @JoinColumn(name = "reservation_id"),
+            inverseJoinColumns = @JoinColumn(name = "etudiant_id")
+    )
+    List<Etudiant> etudiants;
 }
